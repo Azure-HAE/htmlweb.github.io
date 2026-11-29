@@ -1,0 +1,1148 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FruitJoy - Đặc sản trái cây sấy</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #fffaf0;
+    color: #49351f;
+}
+
+header {
+    background: #477442;
+    color: white;
+    padding: 15px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 10px #00000015;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: #ffdb82;
+}
+
+nav {
+    display: flex;
+    gap: 12px;
+}
+
+nav button {
+    border: none;
+    background: #ffffff20;
+    color: white;
+    font-size: 22px;
+    padding: 10px 13px;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: .2s;
+}
+
+nav button:hover {
+    background: #ffffff40;
+    transform: translateY(-3px);
+}
+
+.cart-count {
+    font-size: 12px;
+    background: #f6a83b;
+    color: white;
+    border-radius: 20px;
+    padding: 3px 7px;
+    vertical-align: top;
+}
+
+.hero {
+    background: linear-gradient(120deg, #fce6ad, #f7c878);
+    text-align: center;
+    padding: 65px 20px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 15px;
+    color: #477442;
+}
+
+.hero p {
+    font-size: 17px;
+    margin-bottom: 25px;
+}
+
+.hero button,
+.green-btn {
+    background: #477442;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.hero button:hover,
+.green-btn:hover {
+    background: #31572e;
+}
+
+.container {
+    width: 88%;
+    max-width: 1250px;
+    margin: 40px auto;
+}
+
+.section-title {
+    text-align: center;
+    color: #477442;
+    font-size: 29px;
+    margin-bottom: 25px;
+}
+
+.tools {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.tools input,
+.tools select {
+    flex: 1;
+    min-width: 180px;
+    padding: 13px;
+    border: 1px solid #dfd4bd;
+    border-radius: 25px;
+    outline: none;
+    background: white;
+    color: #49351f;
+}
+
+.tools input:focus,
+.tools select:focus {
+    border-color: #477442;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 22px;
+}
+
+.product-card {
+    background: white;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px #00000010;
+    transition: .25s;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px #00000018;
+}
+
+.product-card img {
+    width: 100%;
+    height: 185px;
+    object-fit: cover;
+    background: #f4eddf;
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-info h3 {
+    color: #477442;
+    font-size: 18px;
+    margin-bottom: 9px;
+}
+
+.product-info p {
+    font-size: 13px;
+    margin: 7px 0;
+    color: #806c55;
+}
+
+.price {
+    color: #e78b25 !important;
+    font-weight: bold;
+    font-size: 18px !important;
+}
+
+.stall {
+    display: inline-block;
+    background: #edf5e9;
+    color: #477442;
+    border-radius: 20px;
+    padding: 5px 10px;
+    font-size: 12px;
+    margin: 5px 0 10px;
+}
+
+.card-actions {
+    display: flex;
+    gap: 7px;
+}
+
+.card-actions button {
+    flex: 1;
+    border: none;
+    border-radius: 20px;
+    padding: 10px 5px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.detail-btn {
+    background: #f8edda;
+    color: #79562d;
+}
+
+.add-btn {
+    background: #477442;
+    color: white;
+}
+
+.card-actions button:hover {
+    opacity: .8;
+}
+
+.zone-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.zone-card {
+    background: white;
+    text-align: center;
+    border-radius: 15px;
+    padding: 25px 15px;
+    box-shadow: 0 4px 12px #00000010;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.zone-card:hover {
+    transform: translateY(-4px);
+    background: #f0f6e9;
+}
+
+.zone-card .emoji {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.zone-card h3 {
+    color: #477442;
+    margin-bottom: 7px;
+}
+
+.zone-card p {
+    font-size: 13px;
+    color: #806c55;
+}
+
+.cart-section {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 14px #00000010;
+}
+
+.cart-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid #eee5d6;
+}
+
+.cart-item-info {
+    flex: 1;
+}
+
+.cart-item-info strong {
+    color: #477442;
+}
+
+.quantity {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.quantity button {
+    border: none;
+    background: #edf5e9;
+    color: #477442;
+    padding: 6px 10px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.remove-btn {
+    border: none;
+    background: none;
+    color: #d66b4a;
+    font-size: 18px;
+    cursor: pointer;
+}
+
+.cart-total {
+    text-align: right;
+    margin-top: 20px;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.cart-total span {
+    color: #e78b25;
+}
+
+.cart-empty {
+    text-align: center;
+    padding: 30px;
+    color: #947f64;
+}
+
+.cart-empty div {
+    font-size: 45px;
+    margin-bottom: 10px;
+}
+
+footer {
+    background: #477442;
+    color: white;
+    text-align: center;
+    padding: 30px 15px;
+    margin-top: 50px;
+    line-height: 1.8;
+}
+
+footer .footer-icons {
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #00000070;
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+}
+
+.modal-content {
+    background: #fffaf0;
+    border-radius: 18px;
+    padding: 25px;
+    width: 100%;
+    max-width: 430px;
+    position: relative;
+    line-height: 1.8;
+}
+
+.modal-content h2 {
+    color: #477442;
+    margin-bottom: 15px;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 10px;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: #79562d;
+}
+
+.modal-content p {
+    margin: 8px 0;
+}
+
+.no-result {
+    text-align: center;
+    grid-column: 1 / -1;
+    padding: 35px;
+    color: #947f64;
+}
+
+@media(max-width: 950px) {
+    .product-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .zone-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 650px) {
+    header {
+        padding: 12px 5%;
+    }
+
+    .logo {
+        font-size: 22px;
+    }
+
+    nav {
+        gap: 5px;
+    }
+
+    nav button {
+        font-size: 18px;
+        padding: 8px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .container {
+        width: 92%;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+
+    .product-card img {
+        height: 135px;
+    }
+
+    .product-info {
+        padding: 10px;
+    }
+
+    .product-info h3 {
+        font-size: 15px;
+    }
+
+    .card-actions {
+        flex-direction: column;
+    }
+
+    .zone-grid {
+        gap: 10px;
+    }
+
+    .cart-item {
+        flex-wrap: wrap;
+    }
+}
+
+@media(max-width: 370px) {
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">🍊 Fruit<span>Joy</span></div>
+
+    <nav>
+        <button title="Trang chủ" aria-label="Trang chủ"
+            onclick="goTo('home')">🏠</button>
+
+        <button title="Sản phẩm" aria-label="Sản phẩm"
+            onclick="goTo('products')">🍍</button>
+
+        <button title="Vị trí sạp" aria-label="Vị trí sạp"
+            onclick="goTo('zones')">📍</button>
+
+        <button title="Giỏ hàng" aria-label="Giỏ hàng"
+            onclick="goTo('cart')">
+            🛒<span class="cart-count" id="cartCount">0</span>
+        </button>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>Ngọt lành từ thiên nhiên 🍓</h1>
+    <p>Khám phá hương vị trái cây sấy đặc sản tại Chợ Hàn - Đà Nẵng</p>
+    <button onclick="goTo('products')">Khám phá ngay 🍊</button>
+</section>
+
+<section class="container" id="products">
+
+    <h2 class="section-title">🍍 Sản phẩm nổi bật</h2>
+
+    <div class="tools">
+        <input
+            type="text"
+            id="searchInput"
+            placeholder="🔍 Tìm tên trái cây hoặc mã sạp..."
+            oninput="renderProducts()"
+        >
+
+        <select id="categoryFilter" onchange="renderProducts()">
+            <option value="all">🍉 Tất cả sản phẩm</option>
+            <option value="Tropical">🥭 Trái cây nhiệt đới</option>
+            <option value="Berry">🍓 Trái cây chua ngọt</option>
+            <option value="Vietnam">🥥 Đặc sản Việt Nam</option>
+            <option value="Combo">🎁 Combo quà tặng</option>
+        </select>
+
+        <select id="zoneFilter" onchange="renderProducts()">
+            <option value="all">📍 Tất cả khu sạp</option>
+            <option value="A">Khu A</option>
+            <option value="B">Khu B</option>
+            <option value="C">Khu C</option>
+            <option value="D">Khu D</option>
+        </select>
+
+        <select id="sortFilter" onchange="renderProducts()">
+            <option value="default">↕️ Sắp xếp giá</option>
+            <option value="low">💰 Giá thấp đến cao</option>
+            <option value="high">💰 Giá cao đến thấp</option>
+        </select>
+    </div>
+
+    <div class="product-grid" id="productList"></div>
+
+</section>
+
+<section class="container" id="zones">
+
+    <h2 class="section-title">📍 Khám phá các khu sạp</h2>
+
+    <div class="zone-grid">
+
+        <div class="zone-card" onclick="filterZone('A')">
+            <div class="emoji">🥭</div>
+            <h3>Khu A</h3>
+            <p>Trái cây nhiệt đới</p>
+            <p>A01 - A07</p>
+        </div>
+
+        <div class="zone-card" onclick="filterZone('B')">
+            <div class="emoji">🍓</div>
+            <h3>Khu B</h3>
+            <p>Trái cây chua ngọt</p>
+            <p>B01 - B05</p>
+        </div>
+
+        <div class="zone-card" onclick="filterZone('C')">
+            <div class="emoji">🥥</div>
+            <h3>Khu C</h3>
+            <p>Đặc sản Việt Nam</p>
+            <p>C01 - C05</p>
+        </div>
+
+        <div class="zone-card" onclick="filterZone('D')">
+            <div class="emoji">🎁</div>
+            <h3>Khu D</h3>
+            <p>Combo và hộp quà</p>
+            <p>D01 - D03</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="container" id="cart">
+
+    <h2 class="section-title">🛒 Giỏ hàng của bạn</h2>
+
+    <div class="cart-section">
+        <div id="cartItems"></div>
+
+        <div class="cart-total">
+            Tổng cộng: <span id="cartTotal">0đ</span>
+        </div>
+
+        <div style="text-align:right; margin-top:20px">
+            <button class="green-btn" onclick="checkout()">
+                🎉 Xác nhận đơn hàng
+            </button>
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <div class="footer-icons">🍊 🥭 🍍 🍓 🥥</div>
+    <h2>FruitJoy</h2>
+    <p>Đặc sản trái cây sấy - Chợ Hàn, Đà Nẵng</p>
+    <p>Khám phá hương vị Việt Nam theo cách ngọt ngào nhất!</p>
+    <p>© 2026 FruitJoy</p>
+</footer>
+
+<!-- HỘP THÔNG TIN SẢN PHẨM -->
+
+<div class="modal" id="detailModal" onclick="closeOutside(event)">
+    <div class="modal-content">
+        <button class="close" onclick="closeModal()">×</button>
+        <div id="detailContent"></div>
+    </div>
+</div>
+
+<script>
+
+// DỮ LIỆU SẢN PHẨM
+
+const products = [
+    {
+        id: 1,
+        name: "Xoài sấy dẻo",
+        price: 65000,
+        weight: "250g",
+        category: "Tropical",
+        zone: "A",
+        stall: "A01",
+        image: "https://product.hstatic.net/200000723779/product/img_4251_e11264b100064d99bad69291316cecd9_grande.jpg",
+        description: "Xoài chín tự nhiên, vị ngọt dịu, dẻo thơm."
+    },
+    {
+        id: 2,
+        name: "Mít sấy",
+        price: 75000,
+        weight: "250g",
+        category: "Tropical",
+        zone: "A",
+        stall: "A02",
+        image: "https://congnghemaythienphu.com/wp-content/uploads/2024/07/quy-trinh-san-xuat-mit-say-01.webp",
+        description: "Mít thơm giòn, giữ hương vị trái cây tự nhiên."
+    },
+    {
+        id: 3,
+        name: "Chuối sấy",
+        price: 50000,
+        weight: "250g",
+        category: "Tropical",
+        zone: "A",
+        stall: "A03",
+        image: "https://cdn2.fptshop.com.vn/unsafe/1920x0/filters:format(webp):quality(75)/2023_4_24_638179214553123010_lam-chuoi-say-bang-noi-chien-khong-dau.jpg",
+        description: "Chuối sấy thơm ngọt, thích hợp làm món ăn vặt."
+    },
+    {
+        id: 4,
+        name: "Dứa sấy dẻo",
+        price: 60000,
+        weight: "250g",
+        category: "Tropical",
+        zone: "A",
+        stall: "A04",
+        image: "https://cdn2.fptshop.com.vn/unsafe/thom_say_deo_1_8d7d341239.JPG",
+        description: "Dứa có vị chua ngọt hài hòa, thơm tự nhiên."
+    },
+    {
+        id: 5,
+        name: "Đu đủ sấy",
+        price: 55000,
+        weight: "250g",
+        category: "Tropical",
+        zone: "A",
+        stall: "A05",
+        image: "https://ctyphulocthanh.vn/public/upload/images/hinhsanpham/du-du-say-deo-59881621582290.jpg",
+        description: "Đu đủ sấy dẻo, màu sắc bắt mắt."
+    },
+    {
+        id: 6,
+        name: "Thanh long sấy",
+        price: 65000,
+        weight: "250g",
+        category: "Tropical",
+        zone: "A",
+        stall: "A06",
+        image: "https://maydongnam.vn/sites/default/files/anh_bai_viet/thanh-long-say-1.jpg",
+        description: "Thanh long sấy có vị ngọt nhẹ và hương thơm riêng."
+    },
+    {
+        id: 7,
+        name: "Sầu riêng sấy",
+        price: 120000,
+        weight: "250g",
+        category: "Tropical",
+        zone: "A",
+        stall: "A07",
+        image: "https://traicaysaynutfarm.com/wp-content/uploads/2022/05/6caa78593dbbb069c57da097873a3c17.jpg",
+        description: "Hương vị sầu riêng đặc trưng, béo thơm."
+    },
+    {
+        id: 8,
+        name: "Dâu tây sấy",
+        price: 90000,
+        weight: "250g",
+        category: "Berry",
+        zone: "B",
+        stall: "B01",
+        image: "https://down-vn.img.susercontent.com/file/62bbe5fa0b3ce77acd11187795dc3d16@resize_w900_nl.webp",
+        description: "Dâu tây có vị chua ngọt nhẹ, màu sắc hấp dẫn."
+    },
+    {
+        id: 9,
+        name: "Kiwi sấy",
+        price: 85000,
+        weight: "250g",
+        category: "Berry",
+        zone: "B",
+        stall: "B02",
+        image: "https://img.lazcdn.com/g/ff/kf/Sd6e97e932d774d17b1f776d2bf9877f3h.jpg_720x720q80.jpg_.webp",
+        description: "Kiwi sấy dẻo, vị chua ngọt đặc trưng."
+    },
+    {
+        id: 10,
+        name: "Mận sấy",
+        price: 70000,
+        weight: "250g",
+        category: "Berry",
+        zone: "B",
+        stall: "B03",
+        image: "https://down-vn.img.susercontent.com/file/vn-11134258-81ztc-mvvgv0e4vz7oa4",
+        description: "Mận sấy có vị chua ngọt đậm đà."
+    },
+    {
+        id: 11,
+        name: "Dâu tằm sấy",
+        price: 75000,
+        weight: "250g",
+        category: "Berry",
+        zone: "B",
+        stall: "B04",
+        image: "http://phucthao.com/hinh_anh/san_pham/dau-tam-say-kho.jpg",
+        description: "Dâu tằm sấy có hương vị chua ngọt tự nhiên."
+    },
+    {
+        id: 12,
+        name: "Chanh dây sấy",
+        price: 80000,
+        weight: "250g",
+        category: "Berry",
+        zone: "B",
+        stall: "B05",
+        image: "https://images.unsplash.com/photo-1604495772376-9657f0035eb5?w=500",
+        description: "Chanh dây thơm, có vị chua ngọt nổi bật."
+    },
+    {
+        id: 13,
+        name: "Ổi sấy",
+        price: 55000,
+        weight: "250g",
+        category: "Vietnam",
+        zone: "C",
+        stall: "C01",
+        image: "https://bizweb.dktcdn.net/thumb/grande/100/455/168/products/z6205521221896-b2764123b901d6ea57ef710f84f56f20.jpg?v=1743825376580",
+        description: "Ổi sấy dẻo, hương vị gần gũi và thơm ngon."
+    },
+    {
+        id: 14,
+        name: "Cóc sấy",
+        price: 60000,
+        weight: "250g",
+        category: "Vietnam",
+        zone: "C",
+        stall: "C02",
+        image: "https://down-vn.img.susercontent.com/file/959a21f1db311fe5a03677749971f8cf",
+        description: "Cóc sấy có vị chua ngọt hấp dẫn."
+    },
+    {
+        id: 15,
+        name: "Me sấy",
+        price: 50000,
+        weight: "250g",
+        category: "Vietnam",
+        zone: "C",
+        stall: "C03",
+        image: "https://down-vn.img.susercontent.com/file/vn-11134207-820l4-mgt2vsoey7ewe7",
+        description: "Me sấy chua ngọt, thích hợp làm món ăn vặt."
+    },
+    {
+        id: 16,
+        name: "Khế sấy",
+        price: 65000,
+        weight: "250g",
+        category: "Vietnam",
+        zone: "C",
+        stall: "C04",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7a2M50SN6z6efzBoGPH65ZqynvS00eVaJNZn7Jkfbtbvx_M8fxs-SoOWx&s=10",
+        description: "Khế sấy có vị chua nhẹ và hương vị độc đáo."
+    },
+    {
+        id: 17,
+        name: "Chùm ruột sấy",
+        price: 60000,
+        weight: "250g",
+        category: "Vietnam",
+        zone: "C",
+        stall: "C05",
+        image: "https://images.unsplash.com/photo-1490474418585-ba9bad8fd0ea?w=500",
+        description: "Chùm ruột sấy chua ngọt, mang hương vị dân dã."
+    },
+    {
+        id: 18,
+        name: "Combo trái cây sấy",
+        price: 150000,
+        weight: "500g",
+        category: "Combo",
+        zone: "D",
+        stall: "D01",
+        image: "https://cdn11.dienmaycholon.vn/filewebdmclnew/DMCL21/Picture/News/News_expe_7561/7561.png",
+        description: "Tổng hợp nhiều loại trái cây sấy trong một hộp."
+    },
+    {
+        id: 19,
+        name: "Hộp quà trái cây",
+        price: 200000,
+        weight: "600g",
+        category: "Combo",
+        zone: "D",
+        stall: "D02",
+        image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQknpUgYz_aq9KqPON2zbilFqWUxcnq9X257GgsuslbYrw1SS9bZm_Hgmq1&s=10",
+        description: "Hộp quà trái cây sấy đẹp mắt, phù hợp làm quà tặng."
+    },
+    {
+        id: 20,
+        name: "Combo đặc sản Đà Nẵng",
+        price: 180000,
+        weight: "500g",
+        category: "Combo",
+        zone: "D",
+        stall: "D03",
+        image: "https://images.unsplash.com/photo-1543168256-418811576931?w=500",
+        description: "Combo quà tặng gồm các loại trái cây sấy đặc sản."
+    }
+];
+
+let cart = [];
+
+// ĐỊNH DẠNG TIỀN
+
+function formatMoney(number) {
+    return number.toLocaleString("vi-VN") + "đ";
+}
+
+// HIỂN THỊ SẢN PHẨM
+
+function renderProducts() {
+
+    const keyword = document.getElementById("searchInput")
+        .value.toLowerCase().trim();
+
+    const category = document.getElementById("categoryFilter").value;
+    const zone = document.getElementById("zoneFilter").value;
+    const sort = document.getElementById("sortFilter").value;
+
+    let filtered = products.filter(p => {
+
+        const matchKeyword =
+            p.name.toLowerCase().includes(keyword) ||
+            p.stall.toLowerCase().includes(keyword) ||
+            p.zone.toLowerCase().includes(keyword);
+
+        const matchCategory =
+            category === "all" || p.category === category;
+
+        const matchZone =
+            zone === "all" || p.zone === zone;
+
+        return matchKeyword && matchCategory && matchZone;
+    });
+
+    if (sort === "low") {
+        filtered.sort((a, b) => a.price - b.price);
+    }
+
+    if (sort === "high") {
+        filtered.sort((a, b) => b.price - a.price);
+    }
+
+    const list = document.getElementById("productList");
+
+    if (filtered.length === 0) {
+        list.innerHTML = `
+            <div class="no-result">
+                <div style="font-size:40px">🍃</div>
+                <h3>Không tìm thấy sản phẩm!</h3>
+                <p>Thử tìm kiếm với từ khóa khác nhé.</p>
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = filtered.map(p => `
+        <div class="product-card">
+
+            <img
+                src="${p.image}"
+                alt="${p.name}"
+                loading="lazy"
+                onerror="this.src='https://placehold.co/500x350/f7e9c9/477442?text=FruitJoy'"
+            >
+
+            <div class="product-info">
+
+                <h3>${p.name}</h3>
+
+                <p>⚖️ Quy cách: ${p.weight}</p>
+
+                <p class="price">${formatMoney(p.price)}</p>
+
+                <span class="stall">
+                    📍 Sạp ${p.stall}
+                </span>
+
+                <div class="card-actions">
+
+                    <button class="detail-btn"
+                        onclick="showDetail(${p.id})">
+                        👁 Chi tiết
+                    </button>
+
+                    <button class="add-btn"
+                        onclick="addToCart(${p.id})">
+                        🛒 Thêm
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    `).join("");
+}
+
+// XEM CHI TIẾT
+
+function showDetail(id) {
+
+    const p = products.find(item => item.id === id);
+
+    document.getElementById("detailContent").innerHTML = `
+        <h2>🍊 ${p.name}</h2>
+
+        <p>💰 Giá bán: <strong style="color:#e78b25">
+            ${formatMoney(p.price)}
+        </strong></p>
+
+        <p>⚖️ Khối lượng: ${p.weight}</p>
+
+        <p>📍 Khu vực: Khu ${p.zone}</p>
+
+        <p>🏪 Mã sạp: <strong>${p.stall}</strong></p>
+
+        <p>📝 ${p.description}</p>
+
+        <p style="color:#947f64;font-size:12px">
+            Vị trí sạp là dữ liệu minh họa cho website.
+        </p>
+
+        <button class="green-btn"
+            style="margin-top:15px;width:100%"
+            onclick="addToCart(${p.id});closeModal()">
+            🛒 Thêm vào giỏ hàng
+        </button>
+    `;
+
+    document.getElementById("detailModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("detailModal").style.display = "none";
+}
+
+function closeOutside(event) {
+    if (event.target.id === "detailModal") {
+        closeModal();
+    }
+}
+
+// GIỎ HÀNG
+
+function addToCart(id) {
+
+    const p = products.find(item => item.id === id);
+
+    const existing = cart.find(item => item.id === id);
+
+    if (existing) {
+        existing.quantity++;
+    } else {
+        cart.push({
+            ...p,
+            quantity: 1
+        });
+    }
+
+    renderCart();
+
+    alert("Đã thêm " + p.name + " vào giỏ hàng!");
+}
+
+function changeQuantity(id, amount) {
+
+    const item = cart.find(p => p.id === id);
+
+    if (!item) return;
+
+    item.quantity += amount;
+
+    if (item.quantity <= 0) {
+        cart = cart.filter(p => p.id !== id);
+    }
+
+    renderCart();
+}
+
+function removeItem(id) {
+    cart = cart.filter(p => p.id !== id);
+    renderCart();
+}
+
+function renderCart() {
+
+    const cartItems = document.getElementById("cartItems");
+
+    const totalQuantity = cart.reduce(
+        (sum, item) => sum + item.quantity, 0
+    );
+
+    document.getElementById("cartCount").innerText = totalQuantity;
+
+    if (cart.length === 0) {
+
+        cartItems.innerHTML = `
+            <div class="cart-empty">
+                <div>🛒</div>
+                <h3>Giỏ hàng đang trống</h3>
+                <p>Hãy khám phá những món trái cây thơm ngon nhé!</p>
+            </div>
+        `;
+
+        document.getElementById("cartTotal").innerText = "0đ";
+
+        return;
+    }
+
+    cartItems.innerHTML = cart.map(item => `
+        <div class="cart-item">
+
+            <div class="cart-item-info">
+                <strong>${item.name}</strong>
+                <p>${formatMoney(item.price)} / ${item.weight}</p>
+                <small>📍 Sạp ${item.stall}</small>
+            </div>
+
+            <div class="quantity">
+
+                <button onclick="changeQuantity(${item.id}, -1)">
+                    −
+                </button>
+
+                <strong>${item.quantity}</strong>
+
+                <button onclick="changeQuantity(${item.id}, 1)">
+                    +
+                </button>
+
+            </div>
+
+            <strong>${formatMoney(item.price * item.quantity)}</strong>
+
+            <button class="remove-btn"
+                onclick="removeItem(${item.id})"
+                title="Xóa sản phẩm">
+                🗑️
+            </button>
+
+        </div>
+    `).join("");
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    document.getElementById("cartTotal").innerText =
+        formatMoney(total);
+}
+
+// XÁC NHẬN ĐƠN HÀNG DEMO
+
+function checkout() {
+
+    if (cart.length === 0) {
+        alert("Giỏ hàng của bạn đang trống!");
+        return;
+    }
+
+    const total = cart.reduce(
+        (sum, item) => sum + item.price * item.quantity, 0
+    );
+
+    const message = cart.map(item =>
+        item.name + " x " + item.quantity
+    ).join("\n");
+
+    alert(
+        "🎉 ĐƠN HÀNG DEMO FRUITJOY\n\n" +
+        message +
+        "\n\nTổng tiền: " + formatMoney(total) +
+        "\n\nĐây là bản mô phỏng, chưa gửi đơn hàng thực tế."
+    );
+}
+
+// LỌC THEO KHU SẠP
+
+function filterZone(zone) {
+
+    document.getElementById("zoneFilter").value = zone;
+
+    document.getElementById("categoryFilter").value = "all";
+
+    document.getElementById("searchInput").value = "";
+
+    renderProducts();
+
+    goTo("products");
+}
+
+// ĐIỀU HƯỚNG
+
+function goTo(id) {
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+// KHỞI TẠO
+
+renderProducts();
+renderCart();
+
+</script>
+
+</body>
+</html>
